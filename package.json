@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Beginner manual and static site for birders and nature journalers: sighting lists, ID uncertainties, seasonal patterns, sketch notes, printable field sheets, and ethical birding card.",
   "license": "MIT",
+  "type": "module",
   "private": true,
   "scripts": {
     "test": "node --test tests/guide.test.js"

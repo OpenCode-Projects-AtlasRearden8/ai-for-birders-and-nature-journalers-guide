@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seasonal Checklists — AI for Birders and Nature Journalers</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    @page { size: A5; margin: 15mm; }
+    body { max-width: 148mm; padding: 0; font-size: 11pt; }
+    .checklist-section { page-break-inside: avoid; margin-bottom: 2rem; }
+    .checklist-section h2 { border-bottom: 1px solid #333; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .checklist-list ul { margin-left: 1rem; }
+    .checklist-list li { margin: 0.3rem 0; }
+    .print-btn { display: block; margin: 1rem 0; }
+    @media print {
+      .no-on-screen { display: none; }
+      body { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Seasonal Checklists</h1>
+    <nav>
+      <a href="site/index.html">Home</a>
+      <a href="site/getting-started.html">Getting Started</a>
+      <a href="site/sighting-lists.html">Sighting Lists</a>
+      <a href="site/id-uncertainties.html">ID Uncertainties</a>
+      <a href="site/seasonal-patterns.html">Seasonal Patterns</a>
+      <a href="site/sketch-notes.html">Sketch Notes</a>
+      <a href="site/ai-workflows.html">AI Workflows</a>
+      <a href="site/field-sheets.html">Field Sheets</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="checklist-section">
+      <h2>Spring Checklist</h2>
+      <ul>
+        <li>March: Red-eyed Vireo, American Robin</li>
+        <li>April: Black-capped Chickadee, Swallow-tailed Kite</li>
+        <li>May: Yellow-rumped Warbler, Pine Warbler</li>
+        <li>June: Northern Cardinal, Blue Jay</li>
+      </ul>
+    </div>
+
+    <div class="checklist-section">
+      <h2>Summer Checklist</h2>
+      <ul>
+        <li>July: Eastern Wood-Pewee, Barn Swallow</li>
+        <li>August: Belted Kingfisher, Red-bellied Woodpecker</li>
+        <li>September: Warbling Vireo, Yellow-throated Warbler</li>
+        <li>October: Downy Woodpecker, Scarlet Tanager</li>
+      </ul>
+    </div>
+
+    <div class="checklist-section">
+      <h2>Fall Checklist</h2>
+      <ul>
+        <li>November: Mourning Dove, Dark-eyed Junco</li>
+        <li>December: Snow Bunting, White-breasted Nuthatch</li>
+      </ul>
+    </div>
+
+    <div class="checklist-section">
+      <h2>Winter Checklist</h2>
+      <ul>
+        <li>January & February: Region-dependent species.</li>
+        <li>Record your local species in your journal.</li>
+      </ul>
+    </div>
+
+    <p><strong>How to use:</strong> Print four copies (one per season). Fill in species you expect to see in your area. Mark off species as you observe them. Update annually.</p>
+
+    <button class="print-btn">Print this page</button>
+
+    <p class="no-on-screen" style="font-size:0.8rem; color:#6b655c;">
+      © 2026 Asdale Dynamics, LLC. For best results, print on 120 gsm heavyweight paper.
+    </p>
+  </main>
+
+  <script>
+    document.querySelector('.print-btn').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

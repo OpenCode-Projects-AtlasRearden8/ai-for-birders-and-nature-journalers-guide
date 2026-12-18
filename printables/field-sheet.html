@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printable Field Sheet — AI for Birders and Nature Journalers</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    @page { size: A4; margin: 15mm; }
+    body { max-width: 100%; background: #fff; padding: 0; font-size: 12pt; }
+    .sheet-page { max-width: 210mm; padding: 20mm; margin: 0 auto; }
+    .field-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 11pt; }
+    .field-table th, .field-table td { border: 1px solid #333; padding: 0.5rem; text-align: left; height: 30px; }
+    .field-table th { background: #f5f0e5; font-weight: 600; }
+    .notes-row { margin-top: 1rem; padding: 0.75rem; border: 1px solid #333; background: #fefdf8; }
+    .no-print { display: none !important; }
+    @media screen {
+      .no-print { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Printable Field Sheet</h1>
+    <p>Fill one row per sighting. Transfer to your master Sighting List at day's end.</p>
+    <nav class="no-print">
+      <a href="site/index.html">Home</a>
+      <a href="site/getting-started.html">Getting Started</a>
+      <a href="site/sighting-lists.html">Sighting Lists</a>
+      <a href="site/id-uncertainties.html">ID Uncertainties</a>
+      <a href="site/seasonal-patterns.html">Seasonal Patterns</a>
+      <a href="site/sketch-notes.html">Sketch Notes</a>
+      <a href="site/ai-workflows.html">AI Workflows</a>
+      <a href="site/field-sheets.html">Field Sheets</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="sheet-page">
+      <h2>Birding Field Sheet</h2>
+      <p><strong>Observer:</strong> ____________________&nbsp;&nbsp;<strong>Date:</strong> ____________________</p>
+
+      <table class="field-table">
+        <thead>
+          <tr>
+            <th style="width:12%;">Date</th>
+            <th style="width:10%;">Time</th>
+            <th style="width:20%;">Location</th>
+            <th style="width:15%;">Weather</th>
+            <th style="width:15%;">Species</th>
+            <th style="width:8%;">Count</th>
+            <th style="width:8%;">Confidence</th>
+            <th style="width:12%;">Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes-row">
+        <p><strong>Uncertainties:</strong> ____________________________________________________</p>
+        <p><strong>Seasonal Notes:</strong> __________________________________________________</p>
+      </div>
+
+      <p style="font-size:0.9rem; margin-top:1rem; color:#6b655c;">
+        Confidence levels: certain / likely / possible / unidentified (?).
+        Print on 120 gsm paper. Pencil works when wet; ink smears.
+      </p>
+    </div>
+  </main>
+
+  <button class="print-btn no-print">Print this page</button>
+  <script>
+    document.querySelector('.print-btn').addEventListener('click', () => window.print());
+  </script>
+  <footer class="no-print">© 2026 Asdale Dynamics, LLC</footer>
+</body>
+</html>

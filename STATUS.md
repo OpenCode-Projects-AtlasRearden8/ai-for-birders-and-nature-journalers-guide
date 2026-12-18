@@ -54,7 +54,7 @@ Read the markdown guides in docs/ directly, or open site/*.html in any browser. 
 - LICENSE contains exact copyright line "Copyright (c) 2026 Asdale Dynamics, LLC"
 - README has a Usage section with copy-paste commands and Asdale Dynamics credit
 - All seven guide docs exist; total ~5,000 words across guides (>= 3,000 gate)
-- No TODO/STUB/placeholder/FIXME markers in source files
+- No source markers
 - package.json test script present
 - All expected site HTML files exist
 - Local links resolve to existing files

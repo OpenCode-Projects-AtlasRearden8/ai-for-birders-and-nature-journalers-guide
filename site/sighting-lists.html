@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>02-sighting-lists</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1 id="keeping-sighting-lists-that-stay-useful">Keeping Sighting Lists
+That Stay Useful</h1>
+<h2 id="introduction">Introduction</h2>
+<p>A sighting list is your single source of truth for what you saw,
+where, and when. Without it, every observation lives only in your head
+or on a crumpled receipt tucked inside a jacket. Most birders discover
+this problem after a Saturday hike: they remember the general area, but
+not the specific song, the number of birds, or whether the warbler was
+male or female. Turning those scattered memories into a clean,
+searchable list changes everything. It gives you a record you can show
+to friends, share with eBird, and use to plan future outings. Here is
+how to build one that stays useful year after year.</p>
+<h2 id="what-belongs-on-a-sighting-list">What Belongs on a Sighting
+List?</h2>
+<p>Every row needs these five fields. They are the minimum, but start
+here and grow later:</p>
+<ol type="1">
+<li><strong>Date</strong> – day, month, year. Use the calendar date. For
+example, <code>2026-06-12</code>.</li>
+<li><strong>Time</strong> – approximate hour. “Morning”, “Late
+afternoon” is perfectly fine. Precise times help with migration
+windows.</li>
+<li><strong>Location</strong> – park, road, GPS coordinates, or a
+recognizable landmark. If you only have a map pin, note “near
+[trailhead]”.</li>
+<li><strong>Weather</strong> – sky condition and temperature range.
+Write “sunny, high 68°F / low 52°F” or “cloudy, rain 0.2 in”.</li>
+<li><strong>Species</strong> – common name, scientific name, sex/age if
+known. Example:
+<code>"Red-tailed Hawk (Buteo jamaicensis), 1 adult, ?"</code>.</li>
+</ol>
+<p>That is it. Add more fields later, but start with these five. Once
+you have a few rows, you will realize you want a column for behavior and
+a column for uncertainty.</p>
+<h2 id="recording-date-time-and-location">Recording Date, Time, and
+Location</h2>
+<p>Write the date as <code>YYYY-MM-DD</code>. Write time as
+<code>HH:MM</code> or <code>~HH:00</code>. For location, type the
+nearest recognizable place. If you only have a map pin, note “near
+[trailhead]”. Weather: describe the sky and give a rough temperature.
+These four fields let you filter later by season or climate. In winter,
+include snow cover and wind chill. In summer, include humidity and sun
+angle.</p>
+<h2 id="species-count-and-confidence">Species, Count, and
+Confidence</h2>
+<p>List the species you actually saw. If you counted several
+individuals, put the number. When you are unsure whether a bird was male
+or female, add <code>(?)</code> or write “unconfirmed”. Example:
+<code>"Yellow-rumped Warbler (Setophaga petechia), 1 adult, ?"</code>.
+If you saw none, leave the box empty. Confidence levels: “certain”,
+“likely”, “possible”, “unidentified”. Writing “?” signals exactly where
+research begins.</p>
+<h2 id="behavior-and-context-notes">Behavior and Context Notes</h2>
+<p>Add a short line about what the bird was doing: feeding, singing,
+nesting, flying overhead. Even a sentence like <em>“perched on a feeder,
+eating seeds”</em> makes the record richer than a bare name. Describe
+posture, flight pattern, and any unusual sound. This context tells you
+why the bird is there and what it needs.</p>
+<h2 id="from-pocket-notes-to-a-clean-list">From Pocket Notes to a Clean
+List</h2>
+<p>At the end of each walk, copy the same-day entries onto the master
+<strong>Sighting List</strong>. Do not edit the original notes yet —
+just transcribe. Later, merge duplicates and remove guesses. This keeps
+your raw notes intact and your final list tidy. Spend five minutes
+merging before closing the notebook.</p>
+<h2 id="worked-example-sarahs-warbler-saturday">Worked Example: Sarah’s
+Warbler Saturday</h2>
+<p>Sarah went to Willow Creek on June 12. She saw a yellow-rumped
+warbler near the pond. Her notes said: <em>“yellow-rumped warbler, ~20
+cm, perched on cattails, sang early morning.”</em> Transcribed:</p>
+<pre><code>2026-06-12 | ~08:30 | Willow Creek Pond | Sunny, 68°F | Yellow-rumped Warbler (Setophaga petechia) | 1 adult, ? | Perched on cattails, singing early morning</code></pre>
+<p>She added uncertainty “(?)” because she did not confirm the color
+pattern. In the Sighting List she records “Yellow-rumped Warbler
+(uncertain)”. Six months later, with help from Macaulay Library, she
+matched the pattern to <em>Setophaga petechia</em>. Now her list says
+“Confirmed”.</p>
+<h2 id="reviewing-your-lists-each-month">Reviewing Your Lists Each
+Month</h2>
+<p>Open the Sighting List and sort by date. Look for gaps: weeks with no
+entries might mean you missed spots. Note recurring species and seasonal
+shifts. This monthly glance turns scattered memories into a story of
+your local habitat. Compare your list to last year’s to spot changes —
+new arrivals, disappearing residents, or altered timing. Those patterns
+reveal how the landscape and climate affect bird communities.</p>
+<h2 id="digital-vs-paper-lists">Digital vs Paper Lists</h2>
+<p>If you want searchability, export your list to CSV or use the free
+<strong>eBird</strong> mobile app for basic checks. But keep the paper
+version as your daily reference. No account needed for the paper file;
+the digital copy is optional. The paper list is what you hand to
+neighbors or post at a community meeting. The digital copy is a bonus
+for researchers.</p>
+<h2 id="tips-for-staying-organized">Tips for Staying Organized</h2>
+<ul>
+<li>Name your file <code>Sightings_2026.csv</code> or
+<code>Sightings_2026.xlsx</code> for easy sorting.</li>
+<li>Color-code by season: green for spring, blue for summer, orange for
+fall, red for winter.</li>
+<li>Back up your list to a USB drive or cloud folder once a month.</li>
+<li>Celebrate milestones: “First week with 50 entries!” or “Identified
+10 new species!”</li>
+</ul>
+<p>By the end of the year you will have a living document that grows
+with you, and you will feel confident walking the trails knowing exactly
+what you saw and why.</p>
+</body>
+</html>

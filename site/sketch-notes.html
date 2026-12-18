@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>05-sketch-notes</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1 id="sketch-notes-for-birders-who-think-they-cant-draw">Sketch Notes
+for Birders Who Think They Can’t Draw</h1>
+<h2 id="introduction">Introduction</h2>
+<p>Many people worry they lack artistic skill to capture birds properly.
+You do not. A good sketch is a quick gesture that remembers the shape,
+size, and behavior. This section teaches you how to make useful sketches
+in ten minutes, label field marks, and turn them into reliable
+identification clues. Sketches are not about beauty; they are about
+memory. A rough line that you can recall later often beats a perfect
+photo you never look at again.</p>
+<h2 id="you-dont-need-to-be-an-artist">You Don’t Need to Be an
+Artist</h2>
+<p>A sketch only needs lines and shapes. Focus on: body outline, wing
+position, tail shape, and key markings. Use a pencil for light lines and
+erase later. A cheap sketchbook costs less than a coffee and holds up to
+rain. Start with a small sketchbook (A6 or 5x8 inches) and one pencil.
+You will get better fast because you practice.</p>
+<h2 id="fast-field-sketches">Fast Field Sketches</h2>
+<p>Spend thirty seconds per bird. Capture: head pose, neck angle, wing
+spread, tail stream. Label the most distinctive features. Ten sketches a
+day is plenty. Consistency beats perfection. Here is a simple loop: find
+a bird, look at it for ten seconds, draw it in five strokes, then move
+on. You do not need to finish the drawing; the drawing records what you
+saw, not what you felt.</p>
+<h2 id="labeling-field-marks-on-your-sketch">Labeling Field Marks on
+Your Sketch</h2>
+<p>Underline or circle: eye ring, throat patch, wing bars, bill shape,
+tail band. Match your drawing to the field guide’s illustration. If the
+guide shows a different pattern, note “field guide says X, my sketch
+shows Y” and photograph both. Label directly on the sketch with a pen,
+or write the labels in the margin of your notebook. A good habit: draw
+the bird first, then check the guide, then adjust labels if the bird is
+clear enough to name.</p>
+<h2 id="habitat-and-behavior-sketches">Habitat and Behavior
+Sketches</h2>
+<p>Draw the environment alongside the bird: branch, grass, water, nest.
+Add a small box: “Feeding on insects,” “Nesting in shrub,” “Flying at
+dawn.” This context tells you why the bird is there and what it needs. A
+sketch of a swallow over water with a small box “feeding on insects” is
+far more informative than a bare bird outline.</p>
+<h2 id="from-sketch-to-id-confirmation">From Sketch to ID
+Confirmation</h2>
+<p>Combine your sketch, the photo, and the note. Search the field guide
+for the sketch’s shape, compare the photo, and check eBird for recent
+sightings. When all three agree, you have a confident ID. If they
+disagree, list the disagreement in your uncertainty log. Sketches are
+evidence, not the final word; they work best when paired with your
+written notes.</p>
+<h2 id="a-simple-sketch-routine">A Simple Sketch Routine</h2>
+<ol type="1">
+<li>Observe the bird for ten seconds.</li>
+<li>Draw the most distinctive shape: maybe two wing bars, a long tail,
+or a perched posture.</li>
+<li>Add the behavior in one word.</li>
+<li>Label with a pencil.</li>
+<li>Move on; return later if you want a closer sketch.</li>
+</ol>
+<h2 id="sketching-in-low-energy">Sketching in Low Energy</h2>
+<p>On tired days, do “mental sketches”: close your eyes and recall the
+shape. Write one sentence about the bird instead of drawing. The goal is
+to record observations, not to create art. Many birders sketch only in
+the morning while the birds are active; evening sketches are fine but
+slower.</p>
+<h2 id="keeping-supplies-light">Keeping Supplies Light</h2>
+<p>You only need a pencil, a fine pen, and a small sketchbook. Avoid
+erasers in the field (they can tear). Use one page per bird: date,
+location, species if known, and the sketch. Over a season, flip back
+through your sketch pages to see your progress and revisit sketches to
+test ID guesses.</p>
+<h2 id="sketching-for-journal-entries">Sketching for Journal
+Entries</h2>
+<p>Use your sketches as the visual center of a journal entry. Example: a
+sketch of a warbler on a cattail with a note “feeding, singing,
+2026-06-12” becomes a complete entry when paired with the sighting list
+row. Sketches make journal entries concrete and searchable, and they
+support others who are trying to learn ID from your notes.</p>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>06-ai-assisted-workflows</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1 id="using-ai-to-organize-identify-draft-and-plan">Using AI to
+Organize, Identify, Draft, and Plan</h1>
+<h2 id="introduction">Introduction</h2>
+<p>AI is a helpful friend, not a replacement for careful observation. It
+can pull scattered notes into one place, suggest the right field guide,
+draft a journal entry, and plan an outing — all while keeping your data
+private. This guide walks you through four concrete AI tasks, each
+verified with real ornithology references. Use a browser-based AI chat,
+a local LLM, or any LLM API you trust. Always double-check suggestions
+against at least one reference before trusting them.</p>
+<h2 id="task-1-pull-scattered-observations-into-one-place">Task 1: Pull
+Scattered Observations Into One Place</h2>
+<p>Collect your notes from paper, phone, and camera roll. Copy them into
+a single text file or a simple spreadsheet. Then ask an AI assistant to
+group by date, species, and location. Export the grouped list back to
+your preferred format. No extra software beyond a browser chat window is
+needed.</p>
+<p>Steps: 1. Gather every scrap: the pocket notebook page, the photo
+timestamp, the birding app checklist screenshot, the emailed notes. 2.
+Paste them into the AI chat as one block of text. 3. Ask: <em>“Please
+group these observations into a table with columns: Date, Time,
+Location, Species, Count, Confidence. Remove any blank rows.”</em> 4.
+Copy the AI’s table into your master Sighting List. 5. Review each row,
+adjusting dates or species as needed.</p>
+<p>Result: a clean master list that starts from whatever you already
+recorded. No double‑entry required.</p>
+<h2 id="task-2-ask-ai-to-suggest-id-resources">Task 2: Ask AI to Suggest
+ID Resources</h2>
+<p>Describe the bird: <em>“I saw a small blue-green warbler near the
+lake on Tuesday, 2026-06-14, feeding on nectar. What field guide and
+online resource would you recommend?”</em> The AI replies with links to
+Cornell Lab’s All About Birds, Macaulay Library, and eBird hotspot
+pages. Always double-check the suggested species against your field
+guide.</p>
+<p>Steps: 1. Open your AI chat. 2. Paste the description: include size,
+shape, color, behavior, location, date, and any photos you have. 3. Ask:
+<em>“Suggest the most likely species and give me 3 online resources with
+URLs.”</em> 4. Review the AI’s response. If the species matches your own
+notes, click the links and scan the page. If the AI suggests a species
+not in your field guide for your region, flag it as uncertain.</p>
+<p>Result: targeted resources you can browse in minutes instead of
+hours.</p>
+<h2 id="task-3-draft-journal-entries-from-notes">Task 3: Draft Journal
+Entries from Notes</h2>
+<p>Take your rough notes and ask the AI to turn them into a polished
+paragraph. Example input: <em>“On June 12 I saw a yellow-rumped warbler
+perched on cattails, singing early morning. I felt excited.”</em>
+Output: a complete journal entry with date, location, species, behavior,
+and a suggestion to add a sketch. Edit the draft before saving.</p>
+<p>Steps: 1. Copy your field notes into the AI chat. 2. Prompt:
+<em>“Write a journal entry for this sighting: [paste notes]. Include the
+date, location, weather, species, what the bird was doing, and one thing
+I noticed. Use warm, plain English.”</em> 3. Read the draft. Add or
+remove details as you wish. 4. Save the final version in your journal
+folder, with filename format <code>Journal_YYYY-MM-DD.md</code>.</p>
+<p>Result: a ready-to-publish paragraph that captures the feeling of the
+walk, the species you observed, and the context — without having to
+remember everything from memory.</p>
+<h2 id="task-4-plan-outings-with-ai">Task 4: Plan Outings with AI</h2>
+<p>Give the AI your target area, desired species, and weather forecast.
+<em>“Plan a Saturday hike near Willow Creek for June 19. I want to see
+warblers and chickadees. Forecast: partly cloudy, high 65°F, light
+breeze.”</em> The AI suggests trails, times, and what to bring.
+Cross-check with local birding groups.</p>
+<p>Steps: 1. Choose your outing date and general area. 2. Open AI chat.
+3. Paste prompt: <em>“I plan a hike near [area] on [date]. Target
+species: [list]. Weather: [summary]. Suggest trailheads, best times, and
+what to bring. Also note any parking fees or trail restrictions.”</em>
+4. Read the AI’s suggestions. Check with local Audubon chapter, park
+website, or birding forums for up‑to‑date conditions. 5. Pack your kit:
+binoculars, notebook, pencil, sketchbook, weather-appropriate clothing,
+field sheet, and printable checklist.</p>
+<p>Result: a thoughtfully planned outing that maximizes your chances of
+seeing target birds while keeping you prepared for weather, terrain, and
+safety.</p>
+<h2 id="privacy-first-local-ai-options">Privacy-First Local AI
+Options</h2>
+<p>Use models that run offline or require no internet login. Download
+the <strong>local LLM utilities</strong> from Asdale Dynamics’ GitHub
+releases. Run queries on your laptop without uploading photos. For
+sensitive sightings, store images locally and share only summaries. You
+can also use the <strong>Ollama</strong> runtime with open‑source models
+(e.g., Llama 3, Mistral) on your own hardware. No data leaves your
+machine. These are ideal for anyone who values privacy, works in areas
+with poor connectivity, or prefers to keep all observations on personal
+devices.</p>
+<h2 id="checking-ai-against-ornithology-references">Checking AI Against
+Ornithology References</h2>
+<p>Before trusting an AI answer, verify with at least one reference:
+Cornell Lab’s All About Birds, Merlin Bird ID, or eBird status. If the
+AI points to a species that is listed as “rare” or “not recorded
+locally,” flag it and consult a field expert. Treat AI as a
+fast‑starting point, not a final authority. This discipline protects you
+from misidentification and keeps your records trustworthy.</p>
+<h2 id="end-to-end-example-mayas-saturday">End-to-End Example: Maya’s
+Saturday</h2>
+<p>Maya walked Willow Creek on June 18. She typed her notes into the AI
+chat:</p>
+<pre><code>Maya&#39;s notes:
+On June 18 I walked the Willow Creek loop. I saw a small yellow bird with a dark cap, perched on cattails early morning. It sang a short trill. I felt excited and curious.</code></pre>
+<p>The AI returned:</p>
+<pre><code>Likely species: Yellow-rumped Warbler (Setophaga petechia)
+Recommended guide: Macaulay Library + eBird hotspot
+Draft journal entry: *&quot;June 18, 2026 — Morning walk at Willow Creek. Saw a yellow-rumped warbler perched on cattails, singing early. Excited to see more this week.&quot;*</code></pre>
+<p>Maya saved the draft, checked the Cornell Lab page, and confirmed the
+warbler. She added the sketch from her sketch notebook. Done.</p>
+</body>
+</html>

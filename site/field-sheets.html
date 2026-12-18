@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>07-printable-field-sheets</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1
+id="printable-field-sheets-seasonal-checklists-and-the-ethical-birding-card">Printable
+Field Sheets, Seasonal Checklists, and the Ethical Birding Card</h1>
+<h2 id="the-field-sheet-at-a-glance">The Field Sheet at a Glance</h2>
+<p>This is the page you carry in your pocket. Fill one row per sighting.
+The layout below prints on a single A5 sheet. A blank version is
+available in the site’s printables section; you can print it
+double‑sided and cut to fit your notebook.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 14%" />
+<col style="width: 13%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 17%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Date</th>
+<th>Time</th>
+<th>Location</th>
+<th>Weather</th>
+<th>Species</th>
+<th>Count</th>
+<th>Confidence</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Leave space at the bottom for an “Uncertainties” line and a “Seasonal
+Note” line.</p>
+<h2 id="example-filled-field-sheet">Example Filled Field Sheet</h2>
+<p>Here is what a completed row looks like:</p>
+<pre><code>Date:        2026-06-12
+Time:        ~08:30
+Location:    Willow Creek Pond
+Weather:     Sunny, high 68°F / low 52°F
+Species:     Yellow-rumped Warbler (Setophaga petechia) [uncertain]
+Count:       1 adult
+Confidence:  ?
+Behavior:    Perched on cattails, singing early morning
+Notes:       Flies over water, attracted by insect movement.</code></pre>
+<h2 id="seasonal-checklists">Seasonal Checklists</h2>
+<p>Print this for each season. Fill in the blanks for your area. Example
+spring checklist (adjust for your region):</p>
+<ul>
+<li><strong>March</strong>: Red-eyed Vireo, American Robin</li>
+<li><strong>April</strong>: Black-capped Chickadee, Swallow-tailed
+Kite</li>
+<li><strong>May</strong>: Yellow-rumped Warbler, Pine Warbler</li>
+<li><strong>June</strong>: Northern Cardinal, Blue Jay</li>
+<li><strong>July</strong>: Eastern Wood-Pewee, Barn Swallow</li>
+<li><strong>August</strong>: Belted Kingfisher, Red-bellied
+Woodpecker</li>
+<li><strong>September</strong>: Warbling Vireo, Yellow-throated
+Warbler</li>
+<li><strong>October</strong>: Downy Woodpecker, Scarlet Tanager</li>
+<li><strong>November</strong>: Mourning Dove, Dark-eyed Junco</li>
+<li><strong>December</strong>: Snow Bunting, White-breasted
+Nuthatch</li>
+</ul>
+<p>Update annually. As you learn your local patch, replace generic
+entries with the exact species you see at each site.</p>
+<h2 id="the-ethical-birding-card">The Ethical Birding Card</h2>
+<p>Print this card and cut along the dotted lines. It condenses the ABA
+Code of Birding Ethics into bite‑size reminders:</p>
+<ul>
+<li><strong>Distance</strong>: Observe from at least 200 feet (60 m);
+never play back recordings loudly.</li>
+<li><strong>Private Property</strong>: Ask permission before entering
+private land.</li>
+<li><strong>Feeders</strong>: Do not feed wild birds; offer seed only in
+designated areas.</li>
+<li><strong>Cats</strong>: Keep cats leashed and away from nesting
+sites.</li>
+<li><strong>Share Responsibly</strong>: Report sightings via eBird;
+respect privacy of others’ observations.</li>
+<li><strong>Leave No Trace</strong>: Pack out trash, stay on paths,
+avoid disturbing nests.</li>
+</ul>
+<p>Cut the card to 3.5 x 5.5 inches. Hang it on your field bag or keep
+it in your pocket. You will reach for it whenever you face a choice —
+whether to play a call, step off trail, or post a photo of a nest.</p>
+<h2 id="printing-and-carrying">Printing and Carrying</h2>
+<p>Print the field sheet and checklists on heavyweight paper (120 gsm).
+Use a clipboard or a sturdy notebook cover. If rain is coming, fold the
+sheet tightly and tape the edges. A laminated version protects against
+moisture. Pencil works when wet; ink smears. Carry two pencils.</p>
+<h2 id="using-them-in-the-field">Using Them in the Field</h2>
+<p>Bring a pencil and a small sketchbook. At each stop, fill the field
+sheet. Take a photo if you can. At the end of the day, transfer the
+same‑day rows to your master Sighting List. The whole process takes
+under ten minutes per walk. If you skip the transfer, the field sheet
+becomes your record — it is complete on its own. The transfer simply
+consolidates everything into one searchable file.</p>
+<h2 id="replenishing-your-supply">Replenishing Your Supply</h2>
+<p>Print a fresh batch of 20 field sheets at the start of each season.
+Keep them in a zip‑lock bag with the ethical card on top. When you are
+down to three, print more. The checklist stays the same all season; the
+field sheets rotate. A seasonal checklist on the back of the ethical
+card is a handy reference.</p>
+<h2 id="why-printables-matter">Why Printables Matter</h2>
+<p>Digital tools are convenient, but paper never runs out of battery,
+never freezes, never needs a login. A field sheet is a physical
+commitment to the walk. You hold it, write on it, and bring it home.
+That tactile step cements the memory better than a tap on a screen. For
+beginners especially, the paper sheet is the anchor that keeps the habit
+alive.</p>
+</body>
+</html>

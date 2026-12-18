@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>04-seasonal-patterns</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1 id="tracking-seasonal-patterns-through-the-year">Tracking Seasonal
+Patterns Through the Year</h1>
+<h2 id="introduction">Introduction</h2>
+<p>Seasons change what birds arrive, leave, breed, and migrate. Knowing
+the expected arrivals and departures for your area lets you plan walks,
+pack gear, and notice changes in the landscape. This guide builds a
+personal seasonal tracker and shows how to read the signs of migration
+and breeding. A seasonal checklist is different from a regular sighting
+list: it tells you what to expect, not what you saw. When you cross the
+two, you get a calendar of your local habitat.</p>
+<h2 id="building-a-personal-seasonal-checklist">Building a Personal
+Seasonal Checklist</h2>
+<p>Ask yourself: <em>What birds should I expect in spring? summer? fall?
+winter?</em> Write down the species you usually see at each stage. For
+example, in our region:<br />
+- <strong>Spring</strong>: warblers, sparrows, robins.<br />
+- <strong>Summer</strong>: raptors, woodpeckers, swallows.<br />
+- <strong>Fall</strong>: migrating warblers, thrushes.<br />
+- <strong>Winter</strong>: vireos, tits, owls.</p>
+<p>Fill in your local list using the Cornell Lab of Ornithology’s range
+maps or eBird bar charts. Adjust for your latitude and elevation. Start
+with 10 species per season — that is enough to learn the rhythm without
+drowning.</p>
+<h2 id="first-arrivals-and-last-departures">First Arrivals and Last
+Departures</h2>
+<p>Mark the dates you first see a species and the last date you see it
+again. These windows tell you when food peaks and when birds leave. A
+warbler arriving in May often returns in September. Plot these on a
+simple timeline. Over several years you will see how a cold spring
+shifts arrivals by a week, or how a warm autumn extends some species’
+stay. Your notebook becomes a local phenology record.</p>
+<h2 id="weather-wind-and-migration-windows">Weather, Wind, and Migration
+Windows</h2>
+<p>Cold fronts and wind shifts drive migrations. Note wind direction and
+speed on your field sheet. If a cold front passes, expect sudden
+movements — grounded warblers in the morning, raptors streaming overhead
+in the afternoon. Use this to plan outings around favorable conditions.
+The best spring mornings often follow a south wind and overnight rain.
+The best hawk-watching days are northwest winds in September.</p>
+<h2 id="a-month-by-month-outing-planner">A Month-by-Month Outing
+Planner</h2>
+<p>Create a grid for each month:</p>
+<div class="line-block">Week | Morning | Afternoon | Evening |</div>
+<p>Pick one activity per slot: listen for dawn chorus, scan feeders,
+watch nests, walk a new trail. Bring a notebook, a thermometer, and a
+pair of binoculars. The planner keeps your outings organized and
+prevents you from forgetting to visit a key site. A sample month might
+look like:</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 25%" />
+<col style="width: 31%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Week</th>
+<th>Morning</th>
+<th>Afternoon</th>
+<th>Evening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dawn chorus at Willow Creek</td>
+<td>Feeder watch at home</td>
+<td>Owl listen at dusk</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Warbler walk at the pond</td>
+<td>Raptor scan from the ridge</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Nest watch at the park</td>
+<td>New trail: riverside</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Shorebird scan (if habitat)</td>
+<td>Review notes indoors</td>
+<td>Moths and nightjars</td>
+</tr>
+</tbody>
+</table>
+<h2 id="noticing-change-across-years">Noticing Change Across Years</h2>
+<p>Compare your current list with last year’s. Did a species disappear?
+Did a new one appear? Seasonal shifts show climate change effects. Keep
+a simple spreadsheet: year, month, species, notes. Over five years you
+will see patterns that guide conservation support — for example, if a
+wetland dries, the waterfowl that used it leave, and grassland species
+move in. Your records, kept plainly and honestly, become part of the
+larger story scientists are telling about a warming world.</p>
+<h2 id="seasonal-ethics">Seasonal Ethics</h2>
+<p>Some seasons demand extra care. During nesting season (roughly
+March–July in most of North America), keep more distance from nests and
+dense shrubs, and avoid using playback entirely near likely nesting
+areas. In winter, do not flush birds repeatedly from precious feeding
+spots — a startled bird burns calories it cannot spare. Photographing is
+fine; harassing is not. When in doubt, back up, lower your voice, and
+let the bird calm down.</p>
+<h2 id="keeping-a-seasonal-field-sheet">Keeping a Seasonal Field
+Sheet</h2>
+<p>Print four copies of the seasonal checklist (one per season) and clip
+them inside your notebook. Each season, cross off expected species as
+you find them and circle the ones that surprise you. At season’s end,
+note which species you saw and which you expected but missed. The
+seasonal sheet becomes the spine of your year: it tells you where to
+walk, when to wake up, and what to listen for.</p>
+<h2 id="seasonal-patterns-summary">Seasonal Patterns Summary</h2>
+<ul>
+<li><strong>Spring</strong>: migration rush; dawn chorus at its loudest;
+nest building.</li>
+<li><strong>Summer</strong>: breeding confirmed; parents feeding young;
+early mornings best.</li>
+<li><strong>Fall</strong>: southbound migration; mixed flocks; raptor
+flights.</li>
+<li><strong>Winter</strong>: residents only; feeder activity peaks; owls
+more audible.</li>
+</ul>
+<p>Use these notes to set realistic goals. Do not chase a warbler in
+January or a duck in July — learn what your area offers, and enjoy it
+while it lasts.</p>
+</body>
+</html>

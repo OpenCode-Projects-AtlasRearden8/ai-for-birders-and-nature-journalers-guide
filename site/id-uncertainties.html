@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>03-id-uncertainties</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1 id="living-with-id-uncertainty-without-guessing">Living With ID
+Uncertainty Without Guessing</h1>
+<h2 id="introduction">Introduction</h2>
+<p>Not knowing exactly what a bird is called is part of being a birder.
+Most people think uncertainty means failure. It does not. Every field
+book has “maybe” and question marks. Professional ornithologists still
+write “sp.” and “cf.” when a bird is distant or plumage is ambiguous.
+This guide shows you how to mark uncertainty honestly, use field marks
+and photos as evidence, and reach confirmation through trusted
+references — without spending hours chasing a name you might never pin
+down.</p>
+<h2 id="marking-uncertainty-honestly">Marking Uncertainty Honestly</h2>
+<p>When you cannot be sure, write <strong>(?)</strong> or
+<strong>“unconfirmed”</strong> right next to the species. Use a star or
+a cross in your sketch log. Never delete the guess; it becomes a
+research trail. Over time, repeated uncertain entries become clues that
+lead to a confirmed ID. Think of your uncertainty log as a to-do list,
+not a mistake list. Each question mark is a project you can solve next
+week or next year.</p>
+<h2 id="field-marks-to-check-first">Field Marks to Check First</h2>
+<p>Look at size, shape, color pattern, and behavior before guessing. For
+a warbler: length, bill shape, eye ring, tail band, song pitch. Compare
+your bird to the pictures in your field guide. If two birds look
+similar, note both names and photograph side by side. Write down the
+first three things you notice — that is usually enough to narrow the
+family. Sketch a quick silhouette if the bird flies away; wing shape and
+tail length often separate sparrows from warblers, flycatchers from
+vireos.</p>
+<h2 id="photos-audio-and-sketches-as-evidence">Photos, Audio, and
+Sketches as Evidence</h2>
+<p>A clear photo of the bird in flight or a video clip counts as strong
+evidence. A sketch of the plumage adds detail that photos sometimes miss
+— especially subtle head patterns or bill shape. Save images in a folder
+named <code>bird-photos/YYYY-MM-DD/</code>. They make searching much
+faster than typing names into a database. Record audio with your phone
+when a bird sings; even a muffled clip helps Merlin or eBird narrow the
+list. Label each file with date and location, e.g.,
+<code>2026-06-12_willow-creek_01.wav</code>.</p>
+<h2 id="using-references-without-over-relying">Using References Without
+Over-Relying</h2>
+<p>Field guides give structure; Merlin Bird ID gives instant matches;
+eBird gives community sightings. Use each tool for its strength:<br />
+- <strong>Field guide</strong> → detailed description, range maps, and
+behavioral notes.<br />
+- <strong>Merlin</strong> → audio identification, quick status, and
+photo ID for common birds.<br />
+- <strong>eBird</strong> → recent sightings, distribution hotspots, and
+seasonal bar charts.</p>
+<p>Never treat AI suggestions as the final authority on rare or cryptic
+species. Always verify with at least one reference. If Merlin says
+“Golden-winged Warbler” but your field guide shows the bird’s range is
+200 miles north, trust the range map.</p>
+<h2 id="the-uncertainty-log">The Uncertainty Log</h2>
+<p>Keep a separate column in your Sighting List called
+<strong>“Uncertain?”</strong> and another called <strong>“Next
+Step”</strong>. When you resolve an ID, cross off the question and write
+the confirmed name. This log is your progress tracker. Example rows:</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 40%" />
+<col style="width: 24%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>Date</th>
+<th>Species (uncertain)</th>
+<th>Uncertain?</th>
+<th>Next Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-06-12</td>
+<td>Yellow-rumped Warbler</td>
+<td>?</td>
+<td>Check Macaulay Library for plumage variation</td>
+</tr>
+<tr>
+<td>2026-07-03</td>
+<td>Empidonax flycatcher sp.</td>
+<td>?</td>
+<td>Record song; compare to xeno-canto</td>
+</tr>
+</tbody>
+</table>
+<p>Review this log monthly. You will be surprised how many resolve after
+a single focused session.</p>
+<h2 id="when-to-let-it-go">When to Let It Go</h2>
+<p>Not every bird needs a perfect label. If you saw a flash of red and
+left, write “red flash, unidentified” and move on. Some birds are too
+elusive or rare to bother identifying now. Accuracy matters more than
+completeness. A list full of confident IDs is better than a list padded
+with guesses. The joy of birding comes from the search, not the trophy
+case.</p>
+<h2 id="building-your-own-id-toolkit">Building Your Own ID Toolkit</h2>
+<p>Collect a small set of trusted resources:<br />
+- A regional field guide (Sibley, Peterson, or National
+Geographic).<br />
+- The Cornell Lab’s All About Birds website (free).<br />
+- Merlin Bird ID app (free, works offline for packs).<br />
+- eBird hotspot maps for your county.<br />
+- xeno-canto.org for songs and calls.</p>
+<p>Keep these bookmarked on your phone. When an uncertain bird appears,
+open the guide, check Merlin, then verify with eBird. Over time you will
+learn which resources answer which questions fastest.</p>
+</body>
+</html>

@@ -28,8 +28,8 @@ cd ai-for-birders-and-nature-journalers-guide
 npm test
 
 # Launch the static website locally
-python3 -m http.server 8000 --directory site
-# Open http://localhost:8000 in your browser
+python3 -m http.server 8000
+# Open http://localhost:8000/site/index.html in your browser
 
 # Print a field sheet
 # Open site/field-sheets.html in your browser and press Ctrl+P (Cmd+P on Mac)
@@ -46,8 +46,8 @@ cd ai-for-birders-and-nature-journalers-guide
 npm test
 
 # Launch the static website locally
-python3 -m http.server 8000 --directory site
-# Open http://localhost:8000 in your browser
+python3 -m http.server 8000
+# Open http://localhost:8000/site/index.html in your browser
 ```
 
 ## How It Works
